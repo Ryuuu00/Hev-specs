@@ -25,5 +25,5 @@ Repository for ecosystem specifications, architecture documentation, business lo
 
 ## Versioning & Branching
 - Branching workflow: `main` (development) -> `beta` (QA / review) -> `release` (candidate testing) -> production.
-- Release tag format: `SCN.0X.Y.00Z` (where `0X` = major, `Y` = maintenance/minor, `00Z` = weekly build increment).
+- Release tag format: `SLZ.0X.Y.00Z` (where `0X` = major, `Y` = maintenance/minor, `00Z` = weekly build increment).
 
