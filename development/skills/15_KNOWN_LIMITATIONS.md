@@ -1,4 +1,4 @@
-# 15 — Known Limitations & Technical Debt
+# 15 â€” Known Limitations & Technical Debt
 
 **Purpose:** Documented gaps, architectural constraints, deferred features, and ranked redesign candidates across the Hev ecosystem. Ordered by surprise potential.
 
@@ -9,9 +9,9 @@
 ## Known Gaps & Constraints (Ordered by Surprise Likelihood)
 
 ### 1. Incomplete User Level Matrix in Business Logic (High Surprise Risk)
-- **The Gap:** In `Hev-specs/business-logic-v1.0.md`, User Level C (Moderator) and Level D (Contributor) have empty descriptions and partially defined access rows in the MVP matrix.
+- **The Gap:** In `Hev-specs/analysis/business-logic-v1.0.md`, User Level C (Moderator) and Level D (Contributor) have empty descriptions and partially defined access rows in the MVP matrix.
 - **Why It Surprises:** Engineers implementing RBAC middleware in `Hev-api` or screen routers in `Hev-web`/`Hev-android` will find ambiguity regarding what actions Contributors can perform compared to Guests or Moderators.
-- **Current Workaround:** Follow the baseline assumptions in [01_ARCHITECTURE.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/01_ARCHITECTURE.md) and [08_API.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/08_API.md); treat Level D as authenticated content creators and Level C as content flag reviewers until formally revised.
+- **Current Workaround:** Follow the baseline assumptions in [01_ARCHITECTURE.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/01_ARCHITECTURE.md) and [08_API.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/08_API.md); treat Level D as authenticated content creators and Level C as content flag reviewers until formally revised.
 
 ---
 
@@ -25,14 +25,14 @@
 ### 3. Multi-Repository Synchronization Friction (Medium Surprise Risk)
 - **The Gap:** Changes to shared types or API schemas require separate commits and PRs across four independent git repositories (`Hev-specs`, `Hev-api`, `Hev-web`, `Hev-android`).
 - **Why It Surprises:** PRs cannot be tested in a single atomic commit; staging environments may temporarily experience version mismatch during rollouts.
-- **Current Workaround:** Strict adherence to the Lockstep Sets in [04_CHANGE_RULES.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/04_CHANGE_RULES.md) and the maturity branching pipeline.
+- **Current Workaround:** Strict adherence to the Lockstep Sets in [04_CHANGE_RULES.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/04_CHANGE_RULES.md) and the maturity branching pipeline.
 
 ---
 
 ### 4. Zero Live Commits in Repository Baselines (Low-Medium Surprise Risk)
 - **The Gap:** All four sub-repositories (`Hev-specs`, `Hev-api`, `Hev-web`, `Hev-android`) were newly initialized on branch `main` with untracked files and zero historical commits.
 - **Why It Surprises:** Running `git log` or `git describe` currently returns `fatal: your current branch 'main' does not have any commits yet`.
-- **Current Workaround:** Initial baseline commits must be staged following [git-guidelines.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/git-guidelines.md) without AI agent authorship.
+- **Current Workaround:** Initial baseline commits must be staged following [git-guidelines.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/git-guidelines.md) without AI agent authorship.
 
 ---
 

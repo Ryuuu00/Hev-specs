@@ -2,7 +2,7 @@
 
 > Development of a Web-based Crowdsourced Utility and Connectivity Status Board using React for Local Residents and Students
 
-- Version: `v1.1` (integrated from [business-logic-v1.0.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/business-logic-v1.0.md) and [business-logic-v1.1-proposed.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/business-logic-v1.1-proposed.md))
+- Version: `v1.1` (integrated from [business-logic-v1.0.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/analysis/business-logic-v1.0.md) and [business-logic-v1.1-proposed.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/analysis/business-logic-v1.1-proposed.md))
 - Allowed Platforms: Web, Android *(Primary MVP: Web using React)*
 
 ## Project Details
@@ -15,7 +15,7 @@
 
 ## Product Positioning & MVP Boundaries
 
-- **Value Proposition:** Know whether power, water, internet, or mobile signal is down in your zone in under 10 seconds—powered by neighbors, not slow advisories.
+- **Value Proposition:** Know whether power, water, internet, or mobile signal is down in your zone in under 10 secondsâ€”powered by neighbors, not slow advisories.
 - **Revenue Direction (Non-Predatory):** The core status board remains free. Future sustainability prioritizes: (1) local service-directory sponsorships (e.g., backup internet hubs, water stations, repair shops), and (2) opt-in B2B aggregated reliability summaries. Data resale is strictly prohibited without explicit opt-in consent and treated as the least preferred option.
 - **Explicit Non-Goals (Out of Scope for MVP):**
   - Exact GPS pin dropping or live user location tracking.

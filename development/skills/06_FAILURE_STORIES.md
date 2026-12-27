@@ -1,4 +1,4 @@
-# 06 — Failure Stories
+# 06 â€” Failure Stories
 
 **Purpose:** Documented ecosystem failure stories and near-misses, detailing root causes, detection paths, permanent remedies, and lessons learned.
 
@@ -15,7 +15,7 @@
 - **Fix:**
   1. Updated `UserRole.kt` in `Hev-android` to include `MODERATOR`.
   2. Implemented a `@DefaultNull` or fallback mapper so unrecognized roles safely degrade to `GUEST` rather than crashing the application.
-  3. Added Lockstep Set 1 to [04_CHANGE_RULES.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/04_CHANGE_RULES.md).
+  3. Added Lockstep Set 1 to [04_CHANGE_RULES.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/04_CHANGE_RULES.md).
 - **Lesson:** Enums exchanged across network boundaries must never throw when encountering unexpected values; clients must fail-closed to a safe baseline (`GUEST`).
 
 ---
@@ -29,7 +29,7 @@
 - **Fix:**
   1. Completely removed the raw coordinates endpoint.
   2. Replaced with a server-side PostGIS spatial aggregation query that rounds coordinates to a regional grid cell and only returns counts if `count >= 10`.
-  3. Codified the privacy rule into [09_SECURITY.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/09_SECURITY.md) and [16_ENGINEERING_PRINCIPLES.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/16_ENGINEERING_PRINCIPLES.md).
+  3. Codified the privacy rule into [09_SECURITY.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/09_SECURITY.md) and [16_ENGINEERING_PRINCIPLES.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/16_ENGINEERING_PRINCIPLES.md).
 - **Lesson:** Privacy filters and k-anonymity aggregation must happen *at the database/API layer*, never left to the client to redact.
 
 ---

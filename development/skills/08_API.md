@@ -1,4 +1,4 @@
-# 08 — API Design & Routes
+# 08 â€” API Design & Routes
 
 **Purpose:** API response envelopes, canonical endpoint inventory, route authorization matrix, versioning policies, and endpoint authoring workflows for `Hev-api`.
 
@@ -84,7 +84,7 @@ Follow these steps in strict sequence to avoid contract drift:
      adminController.triggerBackup
    );
    ```
-5. **Update Client DTOs:** Update corresponding service calls and interfaces in `Hev-web` and `Hev-android` (see [04_CHANGE_RULES.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/04_CHANGE_RULES.md) Lockstep 2).
+5. **Update Client DTOs:** Update corresponding service calls and interfaces in `Hev-web` and `Hev-android` (see [04_CHANGE_RULES.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/04_CHANGE_RULES.md) Lockstep 2).
 
 ---
 

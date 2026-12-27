@@ -1,4 +1,4 @@
-# Database design choices: offline-first client–server
+# Database design choices: offline-first clientâ€“server
 
 How the database is designed for an **offline-first** app: clients write to a local SQLite
 database without a network and later sync through an API to a central Postgres server. This
@@ -25,7 +25,7 @@ document covers each choice, why it was made, and what it costs.
 | **Soft delete** | Setting `archived_at` instead of `DELETE`, so the deletion can sync. |
 | **Change column** | `updated_at`: bumped on every edit, compared for last-write-wins. |
 | **Dirty** | A client row with edits not yet pushed. |
-| **Push / Pull / Sync** | Client → server / server → client / push then pull. |
+| **Push / Pull / Sync** | Client â†’ server / server â†’ client / push then pull. |
 | **Last-write-wins (LWW)** | When two copies differ, the newer change column wins. |
 | **Gating** | `WHERE` conditions that decide which rows a query touches (live rows, dirty rows, a user's scope). |
 | **Link table / Placement** | A table whose rows connect two records; one such row is a placement and can carry its own data (e.g. `rank`). |
@@ -40,16 +40,16 @@ document covers each choice, why it was made, and what it costs.
 
 ```sql
 CREATE TABLE IF NOT EXISTS public.note (
-  id            bigint GENERATED ALWAYS AS IDENTITY NOT NULL,  -- server-only surrogate (§2)
-  uuid          uuid NOT NULL UNIQUE,                          -- global identity (§3)
-  notebook_uuid uuid,                                          -- parent by uuid, no REFERENCES (§3)
+  id            bigint GENERATED ALWAYS AS IDENTITY NOT NULL,  -- server-only surrogate (Â§2)
+  uuid          uuid NOT NULL UNIQUE,                          -- global identity (Â§3)
+  notebook_uuid uuid,                                          -- parent by uuid, no REFERENCES (Â§3)
   title         text,
   body          text,
   rank          integer,
-  created_by    uuid,                                          -- author's account uuid (§4)
+  created_by    uuid,                                          -- author's account uuid (Â§4)
   created_at    timestamptz,
-  updated_at    timestamptz,                                   -- change column (§6)
-  archived_at   timestamptz,                                   -- soft delete (§5)
+  updated_at    timestamptz,                                   -- change column (Â§6)
+  archived_at   timestamptz,                                   -- soft delete (Â§5)
   CONSTRAINT note_pkey PRIMARY KEY (id)
 );
 CREATE INDEX IF NOT EXISTS idx_note_notebook ON public.note (notebook_uuid);
@@ -60,14 +60,14 @@ CREATE TABLE IF NOT EXISTS public.note_tag (
   uuid        uuid NOT NULL UNIQUE,
   note_uuid   uuid NOT NULL,
   tag_uuid    uuid NOT NULL,
-  rank        integer,                                         -- data on the placement (§7)
+  rank        integer,                                         -- data on the placement (Â§7)
   created_by  uuid,
   created_at  timestamptz,
   updated_at  timestamptz,
   archived_at timestamptz,
   CONSTRAINT note_tag_pkey PRIMARY KEY (id)
 );
--- One live link per pair; archived links don't count (§5).
+-- One live link per pair; archived links don't count (Â§5).
 CREATE UNIQUE INDEX IF NOT EXISTS idx_note_tag_live
   ON public.note_tag (note_uuid, tag_uuid) WHERE archived_at IS NULL;
 ```
@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS note (
   created_at      TEXT,                      -- ISO-8601 UTC
   updated_at      TEXT,
   archived_at     TEXT,
-  synchronized_at TEXT                       -- client-only sync marker (§6)
+  synchronized_at TEXT                       -- client-only sync marker (Â§6)
 );
 CREATE INDEX IF NOT EXISTS idx_note_notebook_live ON note (notebook_uuid, archived_at);
 ```
@@ -159,8 +159,8 @@ pull and push, and it breaks when a table is rebuilt.
 | `created_at` | Creation time | Client |
 | `updated_at` | Last change (the change column) | Client, on every edit |
 | `archived_at` | Soft-delete time | Client |
-| `rated_by`, `approved_by`, … | Actor of a specific action | Server, from the session |
-| `submitted_at`, `published_at`, `locked_at`, … | Lifecycle steps | Client or server, by rule |
+| `rated_by`, `approved_by`, â€¦ | Actor of a specific action | Server, from the session |
+| `submitted_at`, `published_at`, `locked_at`, â€¦ | Lifecycle steps | Client or server, by rule |
 
 **Choices and reasons:**
 - **The server stamps the actor columns and never accepts them from a client.** They decide
@@ -187,7 +187,7 @@ row straight back.
 - **Gate every normal read** on `archived_at IS NULL`. Pulls *do* send archived rows, so the
   deletion reaches every client.
 - **Make uniqueness apply to live rows only**, with partial unique indexes
-  (`… WHERE archived_at IS NULL`; see `idx_note_tag_live`). Archived history then never blocks a
+  (`â€¦ WHERE archived_at IS NULL`; see `idx_note_tag_live`). Archived history then never blocks a
   new row.
 - **Exclude archived rows from aggregates.**
 - **Never mass-unarchive.** Every unarchived row comes back on every client.
@@ -259,7 +259,7 @@ The core model is roughly third normal form: each fact lives once and is referen
 
 - **Split entities by concern:** for example, keep `account` (identity) apart from `credential`
   (secrets), so secrets sync only to their owner.
-- **Use parent → child hierarchies,** each level with its own rank, lifecycle, and soft delete.
+- **Use parent â†’ child hierarchies,** each level with its own rank, lifecycle, and soft delete.
 - **Use link tables instead of copies:** one record can sit under many parents, and one edit
   shows everywhere. Unlinking archives the link row, never the record.
 - **Put data on the placement,** not the record, when it differs per parent: `note_tag.rank`,
@@ -280,11 +280,11 @@ what the denormalizations below address.
 
 | Kind | Example | Why |
 |---|---|---|
-| **Read shortcut** | `note.workspace_uuid`, although `note → notebook → workspace` already gives it | Lists without walking the chain, even when the middle row isn't on the client. |
+| **Read shortcut** | `note.workspace_uuid`, although `note â†’ notebook â†’ workspace` already gives it | Lists without walking the chain, even when the middle row isn't on the client. |
 | **Snapshot** | `order_line.unit_price` copied from the product | Records the value when the action happened. Later edits must not rewrite history. |
 | **Stored aggregate** | `order.total` = sum of its lines | One-row reads for lists and reports. Also a record of what was given. |
 | **Write-before-parent** | An event row carries `item_uuid` + `account_uuid`, and its `answer_uuid` is filled later | The event happens before its parent row exists. |
-| **Transitional** | An old column kept beside its replacement | Old and new clients run side by side until everyone upgrades (§9). |
+| **Transitional** | An old column kept beside its replacement | Old and new clients run side by side until everyone upgrades (Â§9). |
 | **Document column** | `jsonb` content of a question | Read and written whole, with a shape that varies by type. |
 
 **Rules:**
@@ -351,7 +351,7 @@ CREATE INDEX IF NOT EXISTS idx_note_workspace ON note (workspace_uuid);
 
 ## 10. Schema versioning convention (`db-schema/`)
 
-SQL files stored under `Hev-specs/db-schema/` follow two distinct version bumps:
+SQL files stored under `Hev-specs/design/db-schema/` follow two distinct version bumps:
 
 - **Forward migrations** bump the **patch** version: `v1.0.0 --> v1.0.1 --> v1.0.2` (and so on) when a developer or AI agent adds/alters tables, columns, indexes, or views.
 - **Full SQL snapshots** bump the **minor** version: `v1.0.0 --> v1.1.0 --> v1.2.0` (and so on) when a developer exports the full schema from Supabase back to local.

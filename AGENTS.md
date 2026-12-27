@@ -8,10 +8,10 @@ Repository for ecosystem specifications, architecture documentation, business lo
 - Changes in this repository modify specification documents themselves, not application code.
 
 ## Key Reference Files
-- [skills/00_INDEX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/00_INDEX.md) — Engineering skills index and domain guides (00 to 16).
-- [business-logic-v1.0.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/business-logic-v1.0.md) — Business requirements, user levels, MVP features.
-- [git-guidelines.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/git-guidelines.md) — Ecosystem commit message format and versioning rules.
-- [sense-making.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/sense-making.md) — Environmental scanning and research guidelines.
+- [development/skills/00_INDEX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/00_INDEX.md) â€” Engineering skills index and domain guides (00 to 16).
+- [business-logic-v1.0.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/analysis/business-logic-v1.0.md) â€” Business requirements, user levels, MVP features.
+- [git-guidelines.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/git-guidelines.md) â€” Ecosystem commit message format and versioning rules.
+- [sense-making.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/planning/sense-making.md) â€” Environmental scanning and research guidelines.
 
 ## Commit Guidelines
 - Format: `scope: Imperative summary`

@@ -1,4 +1,4 @@
-# 14 — Developer Workflows & Recipes
+# 14 â€” Developer Workflows & Recipes
 
 **Purpose:** Local workstation bootstrap, common development recipes, cross-repo task workflows, and guards against historical failure modes.
 
@@ -36,16 +36,16 @@ npm install
 
 ## Recipe 1: Adding a New System Feature or Business Requirement
 
-*Guards against:* Spec drift and cross-platform disagreement (see [01_ARCHITECTURE.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/01_ARCHITECTURE.md)).
+*Guards against:* Spec drift and cross-platform disagreement (see [01_ARCHITECTURE.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/01_ARCHITECTURE.md)).
 
-1. Open `Hev-specs/business-logic-v1.0.md` and define the feature requirement, target platforms, and user access levels (A–E).
+1. Open `Hev-specs/analysis/business-logic-v1.0.md` and define the feature requirement, target platforms, and user access levels (Aâ€“E).
 2. Commit the change in `Hev-specs` using the imperative standard:
    ```bash
    git -C Hev-specs commit -m "Hev-specs/requirements: Define moderation queue access rules"
    ```
-3. Update [08_API.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/08_API.md) with proposed endpoint signatures.
+3. Update [08_API.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/08_API.md) with proposed endpoint signatures.
 4. Proceed to implementation in `Hev-api`, followed by `Hev-web` and `Hev-android`.
-5. *Add what surprised you to [INBOX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/INBOX.md).*
+5. *Add what surprised you to [INBOX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/INBOX.md).*
 
 ---
 
@@ -53,7 +53,7 @@ npm install
 
 *Guards against:* Incident 1 (Enum deserialization crashes) and Lockstep Set 2 (API Contract Drift).
 
-1. Define request/response DTO schemas in `Hev-specs/skills/08_API.md`.
+1. Define request/response DTO schemas in `Hev-specs/development/skills/08_API.md`.
 2. In `Hev-api`:
    - Create controller and service methods.
    - Attach route with `authenticateJwt` and `requireUserLevel(["A", "B"])`.
@@ -65,8 +65,8 @@ npm install
 4. In `Hev-android`:
    - Add Kotlin data class matching the response envelope.
    - Implement Retrofit/Ktor call in repository.
-5. Retest with all 5 User Levels (A–E) to verify 403 enforcement.
-6. *Add what surprised you to [INBOX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/INBOX.md).*
+5. Retest with all 5 User Levels (Aâ€“E) to verify 403 enforcement.
+6. *Add what surprised you to [INBOX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/INBOX.md).*
 
 ---
 
@@ -83,7 +83,7 @@ npm install
    npm run migrate:down
    ```
 4. If modifying roles or user categories, synchronize `Hev-specs`, `Hev-web`, and `Hev-android` (Lockstep 1).
-5. *Add what surprised you to [INBOX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/INBOX.md).*
+5. *Add what surprised you to [INBOX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/INBOX.md).*
 
 ---
 
@@ -101,7 +101,7 @@ npm install
    git -C Hev-web tag -a WCN.01.0.001 -m "WCN.01.0.001: Weekly web frontend release"
    git -C Hev-android tag -a ACN.01.0.001 -m "ACN.01.0.001: Weekly Android release"
    ```
-5. Update release logs in `Hev-specs/git-guidelines.md`.
+5. Update release logs in `Hev-specs/development/git-guidelines.md`.
 6. Push tags to remote.
-7. *Add what surprised you to [INBOX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/skills/INBOX.md).*
+7. *Add what surprised you to [INBOX.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/skills/INBOX.md).*
 

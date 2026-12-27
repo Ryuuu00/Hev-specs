@@ -1,4 +1,4 @@
-# 03 — Code Style
+# 03 â€” Code Style
 
 **Purpose:** Coding guidelines, comment philosophy, error handling rules, logging standards, banned anti-patterns, and commit conventions across the Hev ecosystem.
 
@@ -11,8 +11,8 @@
 A newcomer can read syntax. What they cannot read from syntax is the incident, regulatory rule, or legacy constraint that forced an unusual design:
 
 1. **Explain the Why, Not the Mechanics:**
-   - ✗ Bad: `// Check if user is null or not admin`
-   - ✓ Good: `// Required by DPA Section 12: non-admin access to raw telemetry must throw 403`
+   - âœ— Bad: `// Check if user is null or not admin`
+   - âœ“ Good: `// Required by DPA Section 12: non-admin access to raw telemetry must throw 403`
 2. **Comment Invariants and Non-Obvious Constraints:**
    - Always place the reason directly above the guard or check.
    - If a workaround is temporary, cite the issue/ticket and the condition that allows its removal.
@@ -38,9 +38,9 @@ A newcomer can read syntax. What they cannot read from syntax is the incident, r
    - Every API error must provide a canonical error code (e.g. `ERR_UNAUTHORIZED`, `ERR_INVALID_ROLE`, `ERR_NOT_FOUND`).
    - Standard envelope: `{ "status": "error", "error": { "code": "ERR_...", "message": "Human readable" } }`.
 2. **Never Swallow Errors Silently:**
-   - ✗ Bad: `try { ... } catch (e) { /* do nothing */ }`
-   - ✓ Good: Catch, log contextually, and rethrow or return a user-friendly error envelope.
-   - *Miss → Silent failures mask data corruption and make debugging impossible.*
+   - âœ— Bad: `try { ... } catch (e) { /* do nothing */ }`
+   - âœ“ Good: Catch, log contextually, and rethrow or return a user-friendly error envelope.
+   - *Miss â†’ Silent failures mask data corruption and make debugging impossible.*
 3. **Never Leak Stack Traces to Clients:**
    - Internal exceptions and database stack traces must be caught by global exception filters and stripped before returning response to web or Android clients.
 
@@ -76,7 +76,7 @@ A newcomer can read syntax. What they cannot read from syntax is the incident, r
 | **Implicit User Role Defaults** | Defaulting an unrecognized user to elevated privileges or failing open. | Unauthorized privilege escalation; all unknown or null roles must strictly fail-closed as `Guest (Level E)`. |
 | **Hardcoding Environment Variables** | `const API_URL = "http://localhost:3000"` baked into client binaries. | Web and Android builds failed upon deployment to staging/production; required manual hotfix rebuilds. |
 | **Floating Action Without Audit Log** | Modifying user role or system settings without inserting an audit record. | Inability to comply with Data Privacy Act compliance audits. |
-| **Commits with AI Author attribution** | Committing with AI agent metadata or author flags. | Violates organizational policy defined in [git-guidelines.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/git-guidelines.md#exclusion-of-ai-agent). |
+| **Commits with AI Author attribution** | Committing with AI agent metadata or author flags. | Violates organizational policy defined in [git-guidelines.md](file:///c:/Users/leeze/OneDrive/Desktop/Hev-ecosystem/Hev-specs/development/git-guidelines.md#exclusion-of-ai-agent). |
 
 ---
 
@@ -90,7 +90,7 @@ scope: Imperative summary (<= 50 chars)
 Optional body wrapped at 72 chars explaining why the change was
 necessary. Focus on reasoning, not diff mechanics.
 
-Fixes #NNN — ticket description
+Fixes #NNN â€” ticket description
 ```
 
 - **Imperative mood:** "Add", "Fix", "Refactor", "Update", "Define" (never "Added", "Fixing", "Updated").
