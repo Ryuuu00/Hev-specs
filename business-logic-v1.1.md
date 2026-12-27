@@ -7,9 +7,9 @@
 
 ## Project Details
 
-- Company/Startup/Team Name: Hev
+- Company/Startup/Team Name: Lez
 - Project Code Name: Hev
-- Project Short Code: HEV
+- Project Short Code: LZ
 - Short Description: A community-powered status board where residents and students post and check expiring, zone-level reports on power, water, internet, and mobile signal outages.
 - Long Description: Hev is a web-based community platform built with React that lets everyday users share real-time, coarse-location status updates about essential utilities and connectivity in their local area. Instead of relying on slow official advisories, neighbors confirm or mark outages as resolved so anyone can quickly decide where to study, work, commute, or prepare. The platform enforces privacy by design with zone-level location protection, automatic report expiration, strict retention limits, no per-user tracking trails, aggregation thresholds for analytics, and private guideline-hit moderation instead of visible reputation scores.
 
